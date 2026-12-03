@@ -114,4 +114,3 @@ China AI Hub analysis indicates that AutoGLM is the highest-risk and highest-opt
 ## Conclusion
 
 Zhipu's GLM stack is a portfolio strategy: an open-weight model family, a low-cost multimodal flash tier, a coding subscription and a phone agent. The model is necessary but not sufficient. The durable advantage is the ability to meet different buyers at different surfaces without losing the common substrate. For buyers, the practical move is to choose the surface first, then compare the model economics inside that surface.
-

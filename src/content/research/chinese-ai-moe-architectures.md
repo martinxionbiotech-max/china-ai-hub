@@ -1,7 +1,7 @@
 ---
 title: "How Chinese Models Use Mixture of Experts"
 author: "SinoAI Hub Research Team"
-description: "Mixture-of-experts design in Chinese frontier models: activation ratios from 1.4% to 4.3%, hybrid linear attention, and the inference economics behind the."
+description: "Mixture-of-experts design in Chinese frontier models: activation ratios from 1.4% to 5.6%, hybrid linear attention, and the inference economics behind the trade-offs."
 published_date: "2026-09-22"
 updated_date: "2026-09-22"
 research_question: "How do Chinese frontier labs design Mixture-of-Experts architectures in 2026, and what do activation ratios and linear-attention hybrids reveal about the economics of serving these models?"

@@ -127,4 +127,3 @@ China AI Hub analysis indicates that the next price competition will be in cache
 ## Conclusion
 
 Chinese model pricing has become a tiered market with a real commodity floor and a real premium ceiling. The useful comparison is not the lowest token price; it is the cost of a completed, accepted task after output length, cache and retries. Normalize the currency, state the cache assumption, and measure acceptance before choosing the cheap tier or the flagship.
-
