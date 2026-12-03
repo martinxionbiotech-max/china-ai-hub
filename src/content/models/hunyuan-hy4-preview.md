@@ -35,7 +35,6 @@ pricing:
   output_price_per_1m: 2.501
   currency: USD
   effective_date: "2026-08-28"
-  pricing_ref: tencent
 official_api: true
 cloud_providers:
   - Tencent Cloud TokenHub

@@ -108,6 +108,31 @@ def model_frontmatter(root: Path) -> dict[str, dict]:
     return out
 
 
+def canonical_model_slugs(root: Path) -> set[str]:
+    """Model pages marked canonical_model are covered by their parent page in sitemap."""
+    fm = model_frontmatter(root)
+    return {norm(d["model_id"]) for d in fm.values() if d.get("canonical_model")}
+
+
+def benchmark_membership(root: Path) -> tuple[set[str], set[str]]:
+    """Main benchmark pages are aggregates; their member_ids are the data records."""
+    aggregate = set()
+    members = set()
+    d = root / "src" / "content" / "benchmarks"
+    if not d.is_dir():
+        return aggregate, members
+    for f in d.glob("*.md"):
+        text = f.read_text()
+        m = re.match(r"^---\s*\n(.*?)\n---", text, re.DOTALL)
+        if not m:
+            continue
+        data = yaml.safe_load(m.group(1)) or {}
+        aggregate.add(norm(f.stem))
+        for member in data.get("member_ids", []) or []:
+            members.add(norm(str(member)))
+    return aggregate, members
+
+
 def norm(slug: str) -> str:
     """Dot-stripped canonical slug (matches Astro's glob-loader slugify)."""
     return slug.replace(".", "")
@@ -249,6 +274,15 @@ def main(argv: list[str]) -> int:
     s3 = sitemap_files(sitemap, exclude=hub_slugs(root))
     s4 = declared_entities(data_root)
 
+    # Canonical model variants are intentionally represented by their parent
+    # in the sitemap; exclude them from the four-surface count parity.
+    canonical_models = canonical_model_slugs(root)
+    for surface in (s1, s2, s4):
+        surface["models"] -= canonical_models
+
+    # Benchmark architecture is aggregate -> member records, not one-to-one.
+    bench_aggregate, bench_members = benchmark_membership(root)
+
     labels = ["S1 main-files", "S2 data-records", "S3 sitemap", "S4 declared"]
     surfaces = [s1, s2, s3, s4]
 
@@ -260,6 +294,20 @@ def main(argv: list[str]) -> int:
 
     ok = True
     for coll in COLLECTIONS:
+        if coll == "benchmarks":
+            aggregate_ok = s1[coll] == s3[coll] == bench_aggregate
+            members_ok = s2[coll] == s4[coll] == bench_members
+            flag = "OK " if (aggregate_ok and members_ok) else "FAIL"
+            print(
+                f"[{flag}] benchmarks  aggregate={len(s1[coll])} "
+                f"members={len(s2[coll])} (expected aggregate={len(bench_aggregate)}, "
+                f"members={len(bench_members)})"
+            )
+            if not (aggregate_ok and members_ok):
+                ok = False
+                print(f"        S1/S3 aggregate diff: {diff(bench_aggregate, s1[coll])}")
+                print(f"        S2/S4 member diff: {diff(bench_members, s2[coll])}")
+            continue
         counts = [len(s[coll]) for s in surfaces]
         row = " | ".join(f"{lbl}={counts[j]}" for j, lbl in enumerate(labels))
         consistent = len(set(counts)) == 1

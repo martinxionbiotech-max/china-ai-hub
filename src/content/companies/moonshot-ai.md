@@ -17,6 +17,8 @@ ai_products:
   - Kimi Code
 foundation_models:
   - kimi-k3
+  - kimi-k3.1-pro
+  - kimi-k3.1-pro-highspeed
   - kimi-k2.7-code
   - kimi-k2.7-code-highspeed
   - kimi-k2.6
@@ -26,6 +28,8 @@ api:
   - moonshot
 open_models:
   - kimi-k3
+  - kimi-k3.1-pro
+  - kimi-k3.1-pro-highspeed
 major_releases:
   - name: Kimi K3
     date: "2026-07-16"

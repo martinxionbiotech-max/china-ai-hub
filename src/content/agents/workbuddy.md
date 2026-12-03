@@ -5,16 +5,16 @@ company: tencent
 description: "WorkBuddy is Tencent's all-scenario AI office agent — a desktop workbench launched 9 March 2026 on the CodeBuddy architecture. It plans and executes multi-step tasks, operates local files with permission, and delivers finished documents, spreadsheets and slides. It is model-neutral by design (Hunyuan, GLM, Kimi, MiniMax and DeepSeek are all built in), compatible with the OpenClaw skill format, and connected to WeChat, WeCom, QQ, Feishu and DingTalk for remote control."
 agent_type: enterprise
 underlying_models:
-  - Hunyuan Hy4 preview
-  - GLM-5.3
-  - GLM-5.3-Flash
-  - GLM-5.2
-  - MiniMax-M3
-  - MiniMax-M2.7
-  - Kimi K3
-  - Kimi K2.7 Code
-  - Kimi K2.6
-  - DeepSeek-V4-Pro
+  - hunyuan-hy4-preview
+  - glm-5.3
+  - glm-5.3-flash
+  - glm-5.2
+  - minimax-m3
+  - minimax-m2.7
+  - kimi-k3
+  - kimi-k2.7-code
+  - kimi-k2.6
+  - deepseek-v4-pro
 framework: "Desktop agent client for Windows, macOS, HarmonyOS PC and Linux (UOS/Kylin), built on Tencent's CodeBuddy architecture. Task execution runs locally in a sandbox; models are routed either to built-in cloud models or to a user-configured OpenAI-compatible endpoint. Extensible through Buddy apps, experts, skills (OpenClaw-compatible), connectors and MCP."
 tool_calling: true
 browser_use: null
