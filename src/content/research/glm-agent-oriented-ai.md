@@ -99,6 +99,38 @@ For an enterprise, the important question is governance. An open-weight release 
 
 **Scenario B — a mobile automation pilot.** A company wants an agent to operate a phone-based workflow. AutoGLM is the relevant surface, but the pilot must measure action success, recovery after a wrong tap and escalation to a human. A strong text model score does not answer those questions. The evaluation should be a task-success test on the actual phone workflow, not a chat benchmark.
 
+## The open-weight flywheel
+
+Zhipu's open-weight strategy is easier to understand as a flywheel than as a pricing decision. The weights lower the cost of trying the model: a developer can download a checkpoint, run it on a private machine and inspect its behaviour without opening a commercial account. That trial creates a population of developers who know the model's strengths and failure modes. Some of those developers will later buy the managed API for convenience, the coding plan for workflow integration, or an enterprise deployment for support and governance.
+
+The flywheel is not automatic. Open weights also make it easier for a competitor to host the same model at a lower price or for an enterprise to take the model in-house. Zhipu's defence is not the checkpoint alone; it is the surrounding product. GLM Coding Plan packages the model inside a developer workflow, AutoGLM packages it inside a phone task, and the API packages it inside an application. The weights create reach; the products capture some of the value.
+
+This is why the GLM-5.3-Flash price matters. At $0.15 input / $0.50 output per 1M tokens, the flash tier is cheap enough to be a default for high-volume experiments, while the flagship remains the paid upgrade for reasoning-heavy work. The portfolio gives Zhipu a low-price entry point without forcing the flagship to compete on the same price line. The risk is that the flash tier cannibalises the flagship for workloads where the cheaper model is good enough; the opportunity is that it expands the number of teams that can afford to start.
+
+China AI Hub analysis indicates that the flywheel is a distribution strategy, not a charity. The open checkpoint creates developer familiarity; the paid surfaces monetise the subset that needs managed inference, support or workflow integration.
+
+China AI Hub analysis indicates that Zhipu's product breadth is both an advantage and a focus risk. A lab that sells a phone agent, a coding subscription and an API can reach more buyers, but it also has more surfaces to maintain and more ways to dilute the model narrative.
+
+## A buyer test for the GLM stack
+
+The right evaluation depends on which layer the buyer is actually adopting. A single benchmark table is not enough for any of the three surfaces.
+
+| Buyer question | Test | Evidence to demand | Common failure mode |
+|---|---|---|---|
+| Can the model handle our coding repository? | Run the same issue set through the API and the coding plan | patch acceptance, retry rate, tool-call logs | comparing a chat score with an agent workflow |
+| Can we self-host without losing too much quality? | Deploy a quantised checkpoint and compare with the API on a fixed task set | licence terms, hardware floor, latency, quality delta | assuming the open checkpoint is the same serving product |
+| Can the phone agent complete a real task? | Script a multi-step mobile workflow with a wrong-tap recovery case | action success, escalation rate, time to completion | judging a GUI agent by its text benchmark |
+| What happens when the model changes? | Ask for versioning and deprecation policy | model IDs, notice period, cache/price migration | a subscription that silently changes its underlying model |
+| What is the total cost? | Model tokens, cache, retries, seats and support together | price sheet, cache policy, minimum commitment | comparing a subscription seat with a token list price |
+
+The table is deliberately operational. It converts the GLM portfolio into procurement questions that a team can answer with its own logs. A vendor can explain the model card; only the buyer's test can show whether the stack fits the work.
+
+## What would make the stack stronger
+
+Three disclosures would materially improve the buying decision. First, a documented action-success benchmark for AutoGLM on a reproducible phone-task suite, including recovery after a failed action. Second, a clear statement of which GLM model each coding-plan tier uses, how the tier changes over time and what notice customers receive. Third, a serving-cost note for the open weights: the hardware floor, the supported quantisation and the expected quality delta versus the hosted API.
+
+None of these requires revealing a trade secret. They require the vendor to describe the product boundary between the model, the harness and the subscription. Buyers are already making that distinction in practice; the vendor that documents it first will make the comparison easier and the trust gap smaller.
+
 ## Limitations and Uncertainty
 
 The database records product relationships and published model facts, not independent evaluations of AutoGLM's action reliability or GLM Coding Plan's productivity impact. The GLM-5.3 architecture and benchmark evidence are vendor-reported where published; the model card does not settle every serving-cost question. The agent layer has no universal benchmark in this record, and the absence should not be read as a failure. It is a measurement gap.
